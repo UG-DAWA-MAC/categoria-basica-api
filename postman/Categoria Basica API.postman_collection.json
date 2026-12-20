@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "a410a763-666a-45e3-83e0-0950d89e26e1",
+    "name": "Categoria Basica API",
+    "description": "Colección de Postman para probar la API básica de categorías (CRUD y validaciones).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52192273",
+    "_collection_link": "https://go.postman.co/collection/52192273-a410a763-666a-45e3-83e0-0950d89e26e1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Obtener todas las categorias",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categorias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias"
+          ]
+        },
+        "description": "Obtiene la lista completa de categorías."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Obtener categoria por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categorias/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias",
+            "1"
+          ]
+        },
+        "description": "Obtiene una categoría por su id. Si no existe, devuelve 404."
+      },
+      "response": []
+    },
+    {
+      "name": "Crear categoria",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Deportes\",\n  \"activa\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categorias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias"
+          ]
+        },
+        "description": "Crea una nueva categoría. El campo nombre es obligatorio."
+      },
+      "response": []
+    },
+    {
+      "name": "Crear categoria",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\",\n  \"activa\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categorias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias"
+          ]
+        },
+        "description": "Prueba la validación: debe responder 400 Bad Request cuando el nombre está vacío."
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar categoria",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Deportes y Fitness\",\n  \"activa\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categorias/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias",
+            "1"
+          ]
+        },
+        "description": "Actualiza una categoría existente. Si no existe, devuelve 404. Si el nombre está vacío, devuelve 400."
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Eliminar categoria",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categorias/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias",
+            "1"
+          ]
+        },
+        "description": "Elimina una categoría por id. Si no existe, devuelve 404."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5278"
+    }
+  ]
+}
